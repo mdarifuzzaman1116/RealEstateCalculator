@@ -1,0 +1,38 @@
+{
+  "name": "real-estate-calculator",
+  "version": "1.0.0",
+  "description": "One-line input, full-stack analysis. Enter an address, get investor‑grade numbers: cash flow, cap rate, cash‑on‑cash ROI, DSCR, amortization, appreciation, IRR scenarios",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "demo": "python3 -m http.server 8080",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd apps/api && npm run dev",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:desktop": "cd apps/desktop && npm run dev",
+    "build": "npm run build:calc-engine && npm run build:web && npm run build:api",
+    "build:calc-engine": "cd packages/calc-engine && npm run build",
+    "build:web": "cd apps/web && npm run build",
+    "build:api": "cd apps/api && npm run build",
+    "build:desktop": "cd apps/desktop && npm run build",
+    "test": "npm run test:calc-engine",
+    "test:calc-engine": "cd packages/calc-engine && npm run test",
+    "install-all": "npm run install:calc-engine && npm run install:web && npm run install:api && npm run install:desktop",
+    "install:calc-engine": "cd packages/calc-engine && npm install",
+    "install:web": "cd apps/web && npm install", 
+    "install:api": "cd apps/api && npm install",
+    "install:desktop": "cd apps/desktop && npm install",
+    "clean": "rm -rf */node_modules */*/node_modules */dist */*/dist",
+    "setup": "npm run install-all && npm run build:calc-engine"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
